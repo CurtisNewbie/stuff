@@ -255,6 +255,10 @@ function cstuff() {
   cd "$STUFF"
 }
 
+function cdptp() {
+  cd "$WORK_REPO_PATH/ptphome"
+}
+
 function cwork() {
   repo="$1"
   if [ ! -z "$repo" ]; then
