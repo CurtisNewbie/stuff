@@ -19,6 +19,8 @@ build="${service}_build"
 dockerfile="./Dockerfile"
 # ---------
 
+set -eo pipefail
+
 (
     n=$(date "+%Y-%m-%d %H:%M:%S")
     echo "--- Building $service $n"

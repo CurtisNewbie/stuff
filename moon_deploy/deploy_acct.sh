@@ -11,6 +11,8 @@ build="${service}_build"
 dockerfile="./Dockerfile"
 # ---------
 
+set -eo pipefail
+
 (
     n=$(date "+%Y-%m-%d %H:%M:%S")
     echo "--- Building $service $n"
@@ -19,7 +21,7 @@ dockerfile="./Dockerfile"
     echo "Building Go app for platform $os/$arch to binary '$build'"
     CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" go build -o "$build" main.go
 
-    ssh  "alphaboi@curtisnewbie.com" "rm -rv ${remote_build_path}*"
+    ssh  "alphaboi@curtisnewbie.com" "rm -rfv ${remote_build_path}*"
 
     rsync -av -e ssh ./conf-prod.yml "${remote}:${remote_config_path}/conf.yml"
     if [ ! $? -eq 0 ]; then

@@ -11,6 +11,8 @@ build="${service}_build"
 dockerfile="./Dockerfile_local"
 # ---------
 
+set -eo pipefail
+
 (
 
     n=$(date "+%Y-%m-%d %H:%M:%S")
@@ -20,7 +22,7 @@ dockerfile="./Dockerfile_local"
     echo "Building Go app for platform $os/$arch to binary '$build'"
     CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" go build -o "$build"
 
-    ssh  "alphaboi@curtisnewbie.com" "rm -rv ${remote_build_path}*"
+    ssh  "alphaboi@curtisnewbie.com" "rm -rfv ${remote_build_path}*"
 
     # rsync -av -e ssh  --exclude='.git' \
     #     --exclude='storage' \
